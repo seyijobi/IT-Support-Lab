@@ -115,3 +115,7 @@ A663058DEEBF12CBD45960A27EE45FB61C4549A030C306F7FE585DF1947FE0BA
 ```
 
 **Scope.** This exercise tested recovery of one missing file. Both virtual disks share a physical host. To cover host failure, I would keep a separate backup off the host and test restores regularly.
+
+#### Automatic backup with File History
+
+I initially checked Control Panel on the wrong computer. After switching to the workstation, I confirmed that File History was on and had copied files to the second volume at 15:06 on 24 December 2026. I still need to verify that File History includes the test invoice and can restore a previous version.
