@@ -141,4 +141,4 @@ I ran `Get-Volume` and confirmed the NTFS backup volume was healthy with 4.94 GB
 
 ### Remote support lab
 
-I checked the target workstation before attempting a remote connection. I confirmed that Remote Desktop was on, used `hostname` to identify the workstation and checked the active network profile with `Get-NetConnectionProfile`. Windows reported `DomainAuthenticated`. Testing connectivity from a second machine is the next step.
+I checked the target workstation before attempting a remote connection. I confirmed that Remote Desktop was on, used `hostname` to identify the workstation and checked the active network profile with `Get-NetConnectionProfile`. Windows reported `DomainAuthenticated`. I reported a successful TCP connectivity test on port 3389 from the lab server. I then turned to the user's application symptoms. Remote sign-in remains unverified.
