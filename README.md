@@ -118,4 +118,6 @@ A663058DEEBF12CBD45960A27EE45FB61C4549A030C306F7FE585DF1947FE0BA
 
 #### Automatic backup with File History
 
-I initially checked Control Panel on the wrong computer. After switching to the workstation, I confirmed that File History was on and had copied files to the second volume at 15:06 on 24 December 2026. I still need to verify that File History includes the test invoice and can restore a previous version.
+On 24 December 2026, I initially checked Control Panel on the wrong computer. On the workstation, File History showed a last copy time of 15:06, but the recovery window still showed the first copy in progress. Both File History logs were enabled and empty. One PowerShell session could not see the destination drive.
+
+With guidance, I searched the File History folder on the backup volume. I found nine timestamped copies of `Invoice.txt` and nine of `Invoice.original` under the lab source folder. The search confirmed that File History had saved the files. I still need to test a restore from File History and compare the recovered contents with the baseline.
