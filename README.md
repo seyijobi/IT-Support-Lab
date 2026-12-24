@@ -95,3 +95,5 @@ I used Hyper-V Manager to configure a 5 GB dynamically expanding VHDX and verifi
 I compared the disk sizes in Windows Disk Management. Disk 0 held the Windows partitions and measured 79.98 GB. Disk 1 matched the new 5 GB virtual disk and showed all its space as unallocated. I verified the target before initialising it.
 
 After initialisation, Disk Management showed the second disk online with a healthy 4.98 GB NTFS partition in the lower pane. The upper pane listed both a RAW entry and an NTFS volume of the same size. I paused to verify the drive letter and file system before using the volume for backups.
+
+I used `Get-Partition -DiskNumber 1 | Get-Volume` to check which volume belonged to the second disk. PowerShell returned one fixed NTFS volume on D: with 4.96 GB free of 4.98 GB. Its health was Healthy and its operational status was OK. This confirmed the destination without reformatting it.
