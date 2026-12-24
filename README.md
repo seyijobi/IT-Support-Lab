@@ -15,3 +15,19 @@ Record the symptom and time, reproduce the fault, inspect relevant logs, check r
 
 ## Evidence status
 These are summaries of completed training exercises, not production support incidents. Screenshots and detailed incident records are not yet attached.
+
+
+## Week 9 – Microsoft Defender offline update
+
+On 23 December 2026, Windows Security flagged outdated definitions on an isolated Windows 11 VM. PowerShell showed a signature age of 16 days, last updated 7 December. Antivirus, real-time protection, the antimalware service and tamper protection were enabled. A quick scan on 22 December reported zero detections across 32,977 files.
+
+On 24 December, I used Microsoft's standalone security intelligence package in the VM. I reported a valid digital signature and ran the installer with guidance. I verified the result in PowerShell with `Get-MpComputerStatus | Select-Object AntivirusSignatureVersion, AntivirusSignatureLastUpdated, AntivirusSignatureAge, RealTimeProtectionEnabled`.
+
+| Check | Result after installation |
+|---|---|
+| Signature version | 1.467.149.0 |
+| Last updated | 24 December 2026 01:58:52 |
+| Signature age | 0 days |
+| Real-time protection | True |
+
+The output verified the signature update. A fresh scan and the other dashboard recommendations remain pending. Time not measured. I would schedule regular offline updates and check their age to catch missed updates.
