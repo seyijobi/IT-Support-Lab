@@ -67,3 +67,5 @@ After the policy refresh, I ran `Get-BitLockerVolume -MountPoint C:` with guidan
 When the directory query failed on the workstation, I replaced `localhost` with the domain controller's full name. The query still failed. With guidance, I used `Test-NetConnection` to check Active Directory Web Services on TCP port 9389. The workstation resolved the server name and opened a TCP connection. I still need to check the account used by PowerShell and verify the recovery records.
 
 I ran `whoami` in the same PowerShell window and confirmed the session used a local workstation account. My next test is to repeat the directory query with a standard domain account and compare the results.
+
+I repeated the same computer lookup with an explicit credential from `Get-Credential`. The query still returned `ADServerDownException`. The successful TCP test and the failed directory query gave me separate evidence about network access and the application error. The cause remains open.
