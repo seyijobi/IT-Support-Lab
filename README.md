@@ -118,6 +118,17 @@ A663058DEEBF12CBD45960A27EE45FB61C4549A030C306F7FE585DF1947FE0BA
 
 #### Automatic backup with File History
 
-On 24 December 2026, I initially checked Control Panel on the wrong computer. On the workstation, File History showed a last copy time of 15:06, but the recovery window still showed the first copy in progress. Both File History logs were enabled and empty. One PowerShell session could not see the destination drive.
+On 24 December 2026, I initially checked Control Panel on the wrong computer. After switching to the workstation, I saw a last copy time of 15:06. The recovery window still showed the first copy in progress. Both File History logs were enabled and empty.
 
-With guidance, I searched the File History folder on the backup volume. I found nine timestamped copies of `Invoice.txt` and nine of `Invoice.original` under the lab source folder. The search confirmed that File History had saved the files. I still need to test a restore from File History and compare the recovered contents with the baseline.
+**Issue.** The Previous Versions tab showed no entries for the invoice. A user relying on that tab could not select a copy to restore.
+
+**Investigation.** With guidance, I searched the File History folder on the backup volume. I found nine timestamped copies each of `Invoice.txt` and `Invoice.original`. The cause of the empty list remains open.
+
+**Recovery and verification**
+
+1. I selected the File History copy of `Invoice.txt` dated 24 December 2026 at 18:29:09 UTC.
+2. I used PowerShell to copy it to `C:\LabRestoreTest\Invoice.txt`, keeping the working invoice intact.
+3. I read the recovered file with `Get-Content` and confirmed it contained `Test invoice 001`.
+4. I compared the full SHA-256 from `Get-FileHash` with the original value recorded above. All 64 characters matched.
+
+**Result.** I recovered the selected file directly from the File History backup. In a support role, I would also ask the requester to confirm the invoice contains their latest changes. I would test restores regularly and keep a separate backup off the host.
