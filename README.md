@@ -81,3 +81,5 @@ With guidance, I added a recovery password protector to the Windows operating sy
 I added a second recovery password protector and used a type-only PowerShell check to confirm both entries. I learnt that piping the command to `Out-Null` still allowed a warning to display sensitive information. The next steps are to replace the exposed protectors and verify the new backup before enabling protection.
 
 On 24 December 2026, I identified one new recovery protector by comparing the drive's protector IDs before and after creation. I ran the Active Directory backup command and matched the new ID to a recovery record under the workstation account on the domain controller. I still need to confirm that an authorised administrator can read the recovery password before removing the exposed protectors.
+
+I checked the matching record using an administrator account. A guided PowerShell query returned `Readable = True` for the recovery password attribute without displaying the password. This verified that the administrator could read a stored value. A drive recovery test and verification of the final protection status remain outstanding.
