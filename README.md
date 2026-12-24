@@ -93,3 +93,5 @@ I checked File Explorer on the Windows 11 VM before starting a file restore exer
 I used Hyper-V Manager to configure a 5 GB dynamically expanding VHDX and verified that the VM's SCSI controller listed it as a second hard drive. The next check is to identify the disk in Windows Disk Management before creating a backup volume.
 
 I compared the disk sizes in Windows Disk Management. Disk 0 held the Windows partitions and measured 79.98 GB. Disk 1 matched the new 5 GB virtual disk and showed all its space as unallocated. I verified the target before initialising it.
+
+After initialisation, Disk Management showed the second disk online with a healthy 4.98 GB NTFS partition in the lower pane. The upper pane listed both a RAW entry and an NTFS volume of the same size. I paused to verify the drive letter and file system before using the volume for backups.
