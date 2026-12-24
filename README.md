@@ -91,3 +91,5 @@ The first removal attempt returned an error. I paused and checked the protector 
 I checked File Explorer on the Windows 11 VM before starting a file restore exercise. The system drive had 18.7 GB free out of 78.9 GB. The only other listed drive was a DVD drive. I chose a separate virtual disk as the lab backup destination. Both virtual disks will depend on the same host.
 
 I used Hyper-V Manager to configure a 5 GB dynamically expanding VHDX and verified that the VM's SCSI controller listed it as a second hard drive. The next check is to identify the disk in Windows Disk Management before creating a backup volume.
+
+I compared the disk sizes in Windows Disk Management. Disk 0 held the Windows partitions and measured 79.98 GB. Disk 1 matched the new 5 GB virtual disk and showed all its space as unallocated. I verified the target before initialising it.
