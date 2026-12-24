@@ -85,3 +85,7 @@ On 24 December 2026, I identified one new recovery protector by comparing the dr
 I checked the matching record using an administrator account. A guided PowerShell query returned `Readable = True` for the recovery password attribute without displaying the password. This verified that the administrator could read a stored value. A drive recovery test and verification of the final protection status remain outstanding.
 
 The first removal attempt returned an error. I paused and checked the protector types and the saved ID counts in the same PowerShell session. All three recovery protectors were still present. The two original IDs and one replacement ID were available for a guarded retry. The cause of the error remains open.
+
+### Backup and restore lab
+
+I checked File Explorer on the Windows 11 VM before starting a file restore exercise. The system drive had 18.7 GB free out of 78.9 GB. The only other listed drive was a DVD drive. I chose a separate virtual disk as the lab backup destination. Both virtual disks will depend on the same host.
