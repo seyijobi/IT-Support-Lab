@@ -77,3 +77,5 @@ On the domain controller, I pasted three commands on one line without separators
 On 24 December 2026, I ran a guided, read-only search for BitLocker recovery records beneath the workstation account. The search returned a count of zero. My account could see no recovery records even though the workstation had applied the recovery policy. I kept protection off while preparing to create and verify a recovery password backup.
 
 With guidance, I added a recovery password protector to the Windows operating system drive. I checked the volume again and confirmed the protector list changed from empty to RecoveryPassword. The drive remained 100% encrypted with protection off. I still need to verify a current recovery backup before enabling protection.
+
+I added a second recovery password protector and used a type-only PowerShell check to confirm both entries. I learnt that piping the command to `Out-Null` still allowed a warning to display sensitive information. The next steps are to replace the exposed protectors and verify the new backup before enabling protection.
