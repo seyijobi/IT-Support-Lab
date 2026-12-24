@@ -65,3 +65,5 @@ On 24 December 2026, I refreshed computer policy on the Windows 11 workstation. 
 After the policy refresh, I ran `Get-BitLockerVolume -MountPoint C:` with guidance. The operating system drive was still 100% encrypted with protection off and an empty key protector list. I paused before enabling protection to check for recovery records in Active Directory.
 
 When the directory query failed on the workstation, I replaced `localhost` with the domain controller's full name. The query still failed. With guidance, I used `Test-NetConnection` to check Active Directory Web Services on TCP port 9389. The workstation resolved the server name and opened a TCP connection. I still need to check the account used by PowerShell and verify the recovery records.
+
+I ran `whoami` in the same PowerShell window and confirmed the session used a local workstation account. My next test is to repeat the directory query with a standard domain account and compare the results.
