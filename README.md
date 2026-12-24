@@ -73,3 +73,5 @@ I repeated the same computer lookup with an explicit credential from `Get-Creden
 I checked the supplied username format locally. It matched a lab domain format. That check did not validate the credentials. I paused the workstation query investigation to check recovery records directly on the domain controller.
 
 On the domain controller, I pasted three commands on one line without separators. PowerShell rejected the empty search base. With guidance, I ran the computer lookup separately and confirmed the workstation's distinguished name placed it in the Workstations OU. I can now use that path to count recovery records without displaying passwords.
+
+On 24 December 2026, I ran a guided, read-only search for BitLocker recovery records beneath the workstation account. The search returned a count of zero. My account could see no recovery records even though the workstation had applied the recovery policy. I kept protection off while preparing to create and verify a recovery password backup.
