@@ -9,6 +9,7 @@ Practical Windows desktop support training in an isolated Hyper-V environment.
 - Examined System logs in Event Viewer and monitored CPU and memory in Task Manager during application use.
 - Applied Windows updates using DISM and update packages.
 - Reviewed local user accounts and group membership.
+- [Restored a missing test invoice and verified its SHA-256 hash](#backup-and-restore-lab).
 
 ## Troubleshooting workflow
 Record the symptom and time, reproduce the fault, inspect relevant logs, check resource usage, apply a controlled fix, retest and document the outcome.
@@ -88,14 +89,29 @@ The first removal attempt returned an error. I paused and checked the protector 
 
 ### Backup and restore lab
 
-I checked File Explorer on the Windows 11 VM before starting a file restore exercise. The system drive had 18.7 GB free out of 78.9 GB. The only other listed drive was a DVD drive. I chose a separate virtual disk as the lab backup destination. Both virtual disks will depend on the same host.
+**24 December 2026 · Guided Windows 11 exercise · File restore verified**
 
-I used Hyper-V Manager to configure a 5 GB dynamically expanding VHDX and verified that the VM's SCSI controller listed it as a second hard drive. The next check is to identify the disk in Windows Disk Management before creating a backup volume.
+**Issue and impact.** I simulated a missing invoice by renaming a 16-byte test file to `Invoice.original`. A user opening the usual file path would be unable to access the invoice.
 
-I compared the disk sizes in Windows Disk Management. Disk 0 held the Windows partitions and measured 79.98 GB. Disk 1 matched the new 5 GB virtual disk and showed all its space as unallocated. I verified the target before initialising it.
+**Backup preparation.** I checked File Explorer and found 18.7 GB free out of 78.9 GB on C: and a DVD drive on D:. I attached a 5 GB dynamically expanding VHDX to the VM's SCSI controller. I identified the blank disk by size before initialising it. Disk 0 held the Windows partitions and measured 79.98 GB. Disk 1 showed 5 GB of unallocated space.
 
-After initialisation, Disk Management showed the second disk online with a healthy 4.98 GB NTFS partition in the lower pane. The upper pane listed both a RAW entry and an NTFS volume of the same size. I paused to verify the drive letter and file system before using the volume for backups.
+**Investigation.** After initialisation, Disk Management showed a healthy 4.98 GB NTFS partition in the lower pane and both RAW and NTFS entries in the upper pane. I ran `Get-Partition -DiskNumber 1 | Get-Volume` to confirm the destination. It returned one healthy fixed NTFS volume on D: with 4.96 GB free and an operational status of OK.
 
-I used `Get-Partition -DiskNumber 1 | Get-Volume` to check which volume belonged to the second disk. PowerShell returned one fixed NTFS volume on D: with 4.96 GB free of 4.98 GB. Its health was Healthy and its operational status was OK. This confirmed the destination without reformatting it.
+**Recovery steps**
 
-On 24 December 2026, I created a 16-byte test invoice in `C:\LabSource` and copied it to `D:\LabBackup` with PowerShell. I used `Get-FileHash` to compare the original and the backup. Their SHA-256 hashes matched. I saved the original hash for the restore test.
+1. I created `C:\LabSource\Invoice.txt` with test data and copied it to `D:\LabBackup\Invoice.txt`. I compared both files with `Get-FileHash` before simulating the loss.
+2. I renamed the original and confirmed that `Test-Path C:\LabSource\Invoice.txt` returned `False`.
+3. I ran `Copy-Item D:\LabBackup\Invoice.txt C:\LabSource\` to restore the file from the backup disk.
+4. I used `Get-Content` to read the restored invoice and compared its SHA-256 hash with the original.
+
+| Check | Observed result |
+|---|---|
+| Original path before restore | `False` |
+| Restored text | `Test invoice 001` |
+| Original, backup and restored SHA-256 | All three matched |
+
+```text
+A663058DEEBF12CBD45960A27EE45FB61C4549A030C306F7FE585DF1947FE0BA
+```
+
+**Scope.** This exercise tested recovery of one missing file. Both virtual disks share a physical host. To cover host failure, I would keep a separate backup off the host and test restores regularly.
