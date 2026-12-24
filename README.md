@@ -42,4 +42,4 @@ On 24 December 2026, I reviewed the Microsoft account sign-in recommendation on 
 
 ### Device security baseline
 
-24 December 2026. During a guided review, Windows Security showed green indicators for Core isolation and the security processor, confirmed Secure Boot was on and reported that the VM met enhanced hardware security requirements. Data encryption displayed a Microsoft account sign-in recommendation. The system drive's encryption and protection states require a separate BitLocker status check.
+24 December 2026. During a guided review, Windows Security showed green indicators for Core isolation and the security processor, confirmed Secure Boot was on and reported that the VM met enhanced hardware security requirements. Data encryption displayed a Microsoft account sign-in recommendation. I checked the system drive with `manage-bde -status C:`. BitLocker reported Used Space Only Encrypted at 100% with XTS-AES 128, Protection Off and no key protectors found. The drive was unlocked during the Windows session. I flagged the gap in protection and left the configuration unchanged pending a virtual TPM readiness check and recovery planning.
