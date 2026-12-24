@@ -30,4 +30,4 @@ On 24 December, I used Microsoft's standalone security intelligence package in t
 | Signature age | 0 days |
 | Real-time protection | True |
 
-The output verified the signature update. A fresh scan and the other dashboard recommendations remain pending. Time not measured. I would schedule regular offline updates and check their age to catch missed updates.
+The output verified the signature update. On 24 December at 08:37, I ran a guided quick scan. Defender scanned 16,002 files in 24 seconds and reported zero threats. Windows Security confirmed that security intelligence was up to date. The OneDrive file recovery recommendation and other baseline checks remain open. Total exercise time was not measured. I would schedule regular offline updates and check their age to catch missed updates.
