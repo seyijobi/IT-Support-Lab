@@ -61,3 +61,5 @@ I selected the operating system drive recovery settings in the policy editor. I 
 I linked the BitLocker recovery GPO to Workstations and checked Group Policy Inheritance. The new policy appeared at precedence 1 and Default Domain Policy at precedence 2. Both were enabled. I still need to check which policies the workstation applied after the link and verify recovery backup separately.
 
 On 24 December 2026, I refreshed computer policy on the Windows 11 workstation. Before the link, only Default Domain Policy appeared in the applied list. After the refresh, `gpresult /scope computer /r` listed both the BitLocker recovery GPO and Default Domain Policy. Windows skipped the empty local policy. This confirmed the workstation applied the new GPO. Drive protection and recovery backup still need separate checks.
+
+After the policy refresh, I ran `Get-BitLockerVolume -MountPoint C:` with guidance. The operating system drive was still 100% encrypted with protection off and an empty key protector list. I paused before enabling protection to check for recovery records in Active Directory.
