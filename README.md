@@ -31,3 +31,7 @@ On 24 December, I used Microsoft's standalone security intelligence package in t
 | Real-time protection | True |
 
 The output verified the signature update. On 24 December at 08:37, I ran a guided quick scan. Defender scanned 16,002 files in 24 seconds and reported zero threats. Windows Security confirmed that security intelligence was up to date. The OneDrive file recovery recommendation and other baseline checks remain open. Total exercise time was not measured. I would schedule regular offline updates and check their age to catch missed updates.
+
+### Account protection review
+
+On 24 December 2026, I reviewed the Microsoft account sign-in recommendation on the isolated domain-joined VM with guidance. The lab uses local and domain accounts, so a personal Microsoft account was unnecessary. Windows Security also reported that Dynamic lock was unavailable during the remote session. This observation applies to that session. No settings were changed as part of the review. Time not measured.
