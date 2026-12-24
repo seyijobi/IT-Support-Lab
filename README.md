@@ -35,3 +35,7 @@ The output verified the signature update. On 24 December at 08:37, I ran a guide
 ### Account protection review
 
 On 24 December 2026, I reviewed the Microsoft account sign-in recommendation on the isolated domain-joined VM with guidance. The lab uses local and domain accounts, so a personal Microsoft account was unnecessary. Windows Security also reported that Dynamic lock was unavailable during the remote session. This observation applies to that session. No settings were changed as part of the review. Time not measured.
+
+### App and browser control review
+
+24 December 2026. The initial dashboard flagged App & browser control. During guided inspection, the detailed page showed a green tick for reputation-based protection and no visible warning. The cause of the earlier warning remains unknown. Individual settings and Smart App Control status still need verification.
