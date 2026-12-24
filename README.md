@@ -133,4 +133,4 @@ On 24 December 2026, I initially checked Control Panel on the wrong computer. Af
 
 **Result.** I recovered the selected file directly from the File History backup. In a support role, I would also ask the requester to confirm the invoice contains their latest changes. I would test restores regularly and keep a separate backup off the host.
 
-**Schedule and retention.** I checked File History's advanced settings on 24 December 2026. Windows was configured to save changes every hour and keep saved versions forever. A timed test with a new file is pending.
+**Schedule and retention.** I checked File History's advanced settings on 24 December 2026. Windows was configured to save changes every hour and keep saved versions forever. I created a test file in the source folder and a second one on the Desktop. The guided searches of the File History destination returned no matches for either file. I checked the workstation name, matched the account to the backup folder and verified the first source file still existed. The interval in effect during the test and the reason for the missing copies remain unconfirmed.
