@@ -51,3 +51,5 @@ On 24 December 2026, I used PowerShell with guidance to check where the lab PC w
 The move failed on the workstation because I used `-Server localhost`, which pointed to the workstation itself. With guidance, I opened Active Directory Users and Computers and verified that the PC appeared under Workstations and the Computers container was empty. I still need to verify policy application, recovery backup and the original client query.
 
 I checked the Group Policy Inheritance tab for Workstations in Group Policy Management. It showed only Default Domain Policy, linked at the domain root and enabled. The next check is to compare this with the workstation's own policy report after the move.
+
+On 24 December 2026, I refreshed computer policy with `gpupdate /target:computer`. The update succeeded. I used `gpresult /scope computer /r` to confirm that the workstation applied Default Domain Policy from the domain controller at 12:16:32. This matched the inheritance view. The report omitted the computer's directory path, so I used the earlier Active Directory console check as evidence of its location. No separate BitLocker recovery policy appeared in the applied list.
