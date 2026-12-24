@@ -137,4 +137,4 @@ On 24 December 2026, I initially checked Control Panel on the wrong computer. Af
 
 **Follow-up test.** I copied the same 19-byte test file from the Desktop into the folder where File History had previously saved the invoice. A recursive search of the backup destination returned no match for the new filename. I left the backup data intact while investigating the drive and File History service. The cause remains open.
 
-I ran `Get-Volume` and confirmed the NTFS backup volume was healthy with 4.94 GB free out of 4.98 GB. `Get-Service fhsvc` showed the File History service running with automatic startup. The next check is to compare task activity with the backup files on disk.
+I ran `Get-Volume` and confirmed the NTFS backup volume was healthy with 4.94 GB free out of 4.98 GB. `Get-Service fhsvc` showed the File History service running with automatic startup. I compared the last maintenance task run on 22 December with the latest File History entries on 24 December. The backup drive showed new files two days after the recorded maintenance run. I still need to verify that the backup captured the test file and identify what triggered the copy.
