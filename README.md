@@ -69,3 +69,5 @@ When the directory query failed on the workstation, I replaced `localhost` with 
 I ran `whoami` in the same PowerShell window and confirmed the session used a local workstation account. My next test is to repeat the directory query with a standard domain account and compare the results.
 
 I repeated the same computer lookup with an explicit credential from `Get-Credential`. The query still returned `ADServerDownException`. The successful TCP test and the failed directory query gave me separate evidence about network access and the application error. The cause remains open.
+
+I checked the supplied username format locally. It matched a lab domain format. That check did not validate the credentials. I paused the workstation query investigation to check recovery records directly on the domain controller.
