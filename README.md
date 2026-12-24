@@ -97,3 +97,5 @@ I compared the disk sizes in Windows Disk Management. Disk 0 held the Windows pa
 After initialisation, Disk Management showed the second disk online with a healthy 4.98 GB NTFS partition in the lower pane. The upper pane listed both a RAW entry and an NTFS volume of the same size. I paused to verify the drive letter and file system before using the volume for backups.
 
 I used `Get-Partition -DiskNumber 1 | Get-Volume` to check which volume belonged to the second disk. PowerShell returned one fixed NTFS volume on D: with 4.96 GB free of 4.98 GB. Its health was Healthy and its operational status was OK. This confirmed the destination without reformatting it.
+
+On 24 December 2026, I created a 16-byte test invoice in `C:\LabSource` and copied it to `D:\LabBackup` with PowerShell. I used `Get-FileHash` to compare the original and the backup. Their SHA-256 hashes matched. I saved the original hash for the restore test.
