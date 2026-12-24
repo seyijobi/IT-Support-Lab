@@ -57,3 +57,5 @@ On 24 December 2026, I refreshed computer policy with `gpupdate /target:computer
 I created a separate BitLocker recovery GPO with guidance and checked its Scope tab. The domain's Links list was empty. This let me prepare the recovery settings before applying them to workstations. Recovery backup remains unverified.
 
 I selected the operating system drive recovery settings in the policy editor. I chose to store recovery passwords and key packages in Active Directory and to require a successful backup before enabling BitLocker. I verified both selections in the editor. The next checks are to confirm the policy link, its application on the workstation and the recovery record in Active Directory.
+
+I linked the BitLocker recovery GPO to Workstations and checked Group Policy Inheritance. The new policy appeared at precedence 1 and Default Domain Policy at precedence 2. Both were enabled. I still need to check which policies the workstation applied after the link and verify recovery backup separately.
