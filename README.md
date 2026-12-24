@@ -38,4 +38,4 @@ On 24 December 2026, I reviewed the Microsoft account sign-in recommendation on 
 
 ### App and browser control review
 
-24 December 2026. The initial dashboard flagged App & browser control. During guided inspection, the detailed page showed a green tick for reputation-based protection and no visible warning. The cause of the earlier warning remains unknown. Individual settings and Smart App Control status still need verification.
+24 December 2026. The initial dashboard flagged App & browser control. During guided inspection, the detailed page showed a green tick for reputation-based protection and no visible warning. The cause of the earlier warning remains unknown. The follow-up screenshot showed SmartScreen for Microsoft Edge and phishing protection on. Warnings for malicious apps and sites, password reuse and unsafe password storage were ticked. Automatic collection of website or app content for additional analysis was unticked. Potentially unwanted app blocking was on with both Block apps and Block downloads ticked. The top switch showed On but its heading was cropped. Smart App Control status and cloud connectivity remain unverified.
