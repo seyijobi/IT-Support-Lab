@@ -148,3 +148,7 @@ I checked the target workstation before attempting a remote connection. I confir
 In a simulated support call, a finance user reported that an application shortcut failed on a replacement PC. I identified that the shortcut still used the old drive letter. I suggested opening the application directly through its network path in File Explorer. With guidance, I learnt how to check the old mapping in the affected user's session and reconnect the shared folder under the expected letter. To verify the fix, I would ask the user to open the original shortcut and confirm they could reach the payment screen.
 
 **Ticket writing.** I drafted a GLPI solution for the simulated call. With feedback, I separated the check for the executable from the drive mapping change and recorded how the user confirmed access to the payment screen.
+
+#### Mapping a network drive in File Explorer
+
+On 27 December 2026, I used the Map network drive wizard in a guided Windows 11 exercise. I verified in This PC that the company policies share appeared as P: alongside the existing Finance and HR drives. The next check is to open the mapped folder under the same user account.
