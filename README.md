@@ -170,3 +170,7 @@ I needed to distinguish the computer running my commands from the computer I con
 I answered five guided support scenarios covering remote sessions, shared drives, invoice recovery, BitLocker and Defender. I identified the risk of leaving drive protection off and chose to update stale security definitions. My review points are to identify the machine I queried, test the original shortcut after remapping, check which edits a backup contains and verify the signature date after an update.
 
 **Invoice recovery practice.** In a guided scenario, I explained why a backup taken before an invoice edit would miss the change. I suggested checking File History or version history. My next practice point is to use timestamps to select a candidate copy and ask the user to confirm the amount in the recovered invoice before replacing the working file.
+
+#### Checking invoice versions in File History
+
+On 27 December 2026, I created a fictional £100 invoice and checked the amount with `Get-Content`. The File History window still showed 24 December. I searched the backup drive with `Get-ChildItem` and found two copies dated 27 December at 17:25:42 and 17:25:51 UTC. The two filenames established that copies existed. Checking the amounts in those copies is the next step.
