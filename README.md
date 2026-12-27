@@ -160,3 +160,5 @@ On 27 December 2026, I used the Map network drive wizard in a guided Windows 11 
 I needed to distinguish the computer running my commands from the computer I connected from. With guidance, I checked `%COMPUTERNAME%`, `%SESSIONNAME%` and `%CLIENTNAME%` in the same Command Prompt. The workstation reported an RDP session and identified the lab server as its client. This helped me check which computer would receive a change before carrying out support work.
 
 **Checking VM state.** When a remote window closed, I wanted to know whether the workstation had shut down. I checked Hyper-V Manager and saw that the VM was running. To check whether the user is still signed in, I would check the Windows session separately.
+
+**Disconnecting a support session.** In a guided exercise, I chose to disconnect so a user could return to an open spreadsheet after lunch. I used `tsdiscon` in the workstation session and confirmed the remote connection closed. I still need to check the session state from the server.
