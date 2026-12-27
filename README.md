@@ -177,4 +177,6 @@ On 27 December 2026, I created a fictional £100 invoice and checked the amount 
 
 **Content check.** I opened the test invoice in Notepad and saw `Invoice 002 - GBP 125.00`. Two tabs had the same filename. Because the two tabs had the same name, I checked the full paths and SHA-256 hashes in PowerShell.
 
-**Recovery result.** I restored the 17:32:21 UTC version from the File History drive to `C:\LabRestoreTest\Invoice-002.txt` so I could test recovery without replacing the working file. `Get-FileHash` returned the same SHA-256 value for the selected backup and the restored file. The amount check helped me choose the right version. The hash comparison verified the copy. The automatic schedule still needs a separate test.
+**Recovery result.** I restored the 17:32:21 UTC version from the File History drive to `C:\LabRestoreTest\Invoice-002.txt` so I could test recovery without replacing the working file. `Get-FileHash` returned the same SHA-256 value for the selected backup and the restored file. The amount check helped me choose the right version. The hash comparison verified the copy. 
+
+**Schedule check.** On 27 December I checked Advanced Settings. File History was set to save copies every 15 minutes and keep versions forever. A timed test with a fresh file is pending.
