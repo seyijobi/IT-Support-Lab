@@ -151,4 +151,4 @@ In a simulated support call, a finance user reported that an application shortcu
 
 #### Mapping a network drive in File Explorer
 
-On 27 December 2026, I used the Map network drive wizard in a guided Windows 11 exercise. I verified in This PC that the company policies share appeared as P: alongside the existing Finance and HR drives. I opened P: in the same session and saw a policy text file in the folder listing. This confirmed that the session could list the folder. Reading the file is a separate access check.
+On 27 December 2026, I used the Map network drive wizard in a guided Windows 11 exercise. I verified in This PC that the company policies share appeared as P: alongside the existing Finance and HR drives. I opened P: in the same session and saw a policy text file in the folder listing. This confirmed that the session could list the folder. I then opened the text file and confirmed I could read it. This separate check verified read access to that file. I left write access untested.
