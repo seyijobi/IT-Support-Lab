@@ -173,4 +173,4 @@ I answered five guided support scenarios covering remote sessions, shared drives
 
 #### Checking invoice versions in File History
 
-On 27 December 2026, I created a fictional £100 invoice and checked the amount with `Get-Content`. The File History window still showed 24 December. I searched the backup drive with `Get-ChildItem` and found two copies dated 27 December at 17:25:42 and 17:25:51 UTC. The two filenames established that copies existed. Checking the amounts in those copies is the next step.
+On 27 December 2026, I created a fictional £100 invoice and checked the amount with `Get-Content`. The File History window still showed 24 December. I searched the backup drive with `Get-ChildItem` and found two copies dated 27 December at 17:25:42 and 17:25:51 UTC. I edited the working invoice to £125 and used `Get-Content` to confirm the edit. Both earlier copies still showed £100. I need to search the backup drive again to check whether File History captured the £125 edit. The variable holding the earlier search results only lists the files found at the time of that search.
