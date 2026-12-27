@@ -161,4 +161,4 @@ I needed to distinguish the computer running my commands from the computer I con
 
 **Checking VM state.** When a remote window closed, I wanted to know whether the workstation had shut down. I checked Hyper-V Manager and saw that the VM was running. To check whether the user is still signed in, I would check the Windows session separately.
 
-**Disconnecting a support session.** In a guided exercise, I chose to disconnect so a user could return to an open spreadsheet after lunch. I used `tsdiscon` in the workstation session and confirmed the remote connection closed. I still need to check the session state from the server.
+**Disconnecting a support session.** In a guided exercise, I chose to disconnect so a user could return to an open spreadsheet after lunch. I used `tsdiscon` in the workstation session and confirmed the remote connection closed. I ran a remote session query from the lab server to check whether the user remained signed in. Windows returned RPC error 1722 before it listed any sessions. I left the session state unverified and kept the workstation settings intact.
