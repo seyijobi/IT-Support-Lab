@@ -168,3 +168,5 @@ I needed to distinguish the computer running my commands from the computer I con
 ### Week 9 knowledge check
 
 I answered five guided support scenarios covering remote sessions, shared drives, invoice recovery, BitLocker and Defender. I identified the risk of leaving drive protection off and chose to update stale security definitions. My review points are to identify the machine I queried, test the original shortcut after remapping, check which edits a backup contains and verify the signature date after an update.
+
+**Invoice recovery practice.** In a guided scenario, I explained why a backup taken before an invoice edit would miss the change. I suggested checking File History or version history. My next practice point is to use timestamps to select a candidate copy and ask the user to confirm the amount in the recovered invoice before replacing the working file.
