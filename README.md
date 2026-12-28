@@ -179,4 +179,6 @@ On 27 December 2026, I created a fictional £100 invoice and checked the amount 
 
 **Recovery result.** I restored the 17:32:21 UTC version from the File History drive to `C:\LabRestoreTest\Invoice-002.txt` so I could test recovery without replacing the working file. `Get-FileHash` returned the same SHA-256 value for the selected backup and the restored file. The amount check helped me choose the right version. The hash comparison verified the copy. 
 
-**Schedule check.** On 27 December I checked Advanced Settings. File History was set to save copies every 15 minutes and keep versions forever. A timed test with a fresh file is pending.
+**Schedule check.** On 27 December I checked Advanced Settings. File History was set to save copies every 15 minutes and keep versions forever. I created `Auto15.txt` at 17:41 on 27 December. The first backup filename showed 17:47:25 UTC. The next morning I tried to create the same file again. PowerShell reported that it already existed, so I kept the original and searched the backup drive.
+
+I found seven timestamped copies across two days. The five intervals within the two groups of copies ranged from 15 minutes 4 seconds to 15 minutes 5 seconds. This matches the configured interval during the observed periods. The file listing leaves the overnight gap and the trigger for each run unexplained.
